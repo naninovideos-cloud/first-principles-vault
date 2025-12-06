@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Principles Vault - The Thinking System That Built an $800B Empire</title>
+    <meta name="description" content="Learn the exact thinking system Elon Musk uses to solve impossible problems, build revolutionary companies, and think 10x faster than everyone else.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Inter', sans-serif;
+            background: #000;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #000000 0%, #0a0a1a 50%, #000000 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            width: 150%;
+            height: 150%;
+            background: radial-gradient(circle, rgba(0,102,255,0.1) 0%, transparent 70%);
+            animation: pulse 8s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.2); opacity: 0.6; }
+        }
+
+        .hero-content {
+            max-width: 1200px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            background: rgba(255,215,0,0.1);
+            border: 2px solid #FFD700;
+            border-radius: 50px;
+            color: #FFD700;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            margin-bottom: 2rem;
+            animation: glow 2s ease-in-out infinite;
+        }
+
+        @keyframes glow {
+            0%, 100% { box-shadow: 0 0 5px #FFD700; }
+            50% { box-shadow: 0 0 20px #FFD700, 0 0 30px #FFD700; }
+        }
+
+        h1 {
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 900;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #fff 0%, #0066FF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: #aaa;
+            margin-bottom: 3rem;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-primary {
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            background: linear-gradient(135deg, #0066FF 0%, #0099FF 100%);
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 40px rgba(0,102,255,0.4);
+            border: none;
+            cursor: pointer;
+        }
+
+        .cta-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(0,102,255,0.6);
+        }
+
+        .price {
+            font-size: 1.1rem;
+            color: #888;
+            margin-top: 1rem;
+        }
+
+        .price strong {
+            color: #FFD700;
+            font-size: 2rem;
+        }
+
+        .urgency {
+            margin-top: 2rem;
+            color: #FF6B6B;
+            font-weight: 600;
+        }
+
+        /* Problem Section */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-dark {
+            background: #0a0a1a;
+        }
+
+        .section-title {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 900;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            color: #aaa;
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 4rem;
+        }
+
+        .problem-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .problem-card {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .problem-card:hover {
+            background: rgba(255,255,255,0.05);
+            border-color: #0066FF;
+            transform: translateY(-5px);
+        }
+
+        .problem-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .problem-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #FF6B6B;
+        }
+
+        /* Solution Section */
+        .solution-box {
+            background: linear-gradient(135deg, rgba(0,102,255,0.1) 0%, rgba(0,153,255,0.1) 100%);
+            border: 2px solid #0066FF;
+            border-radius: 30px;
+            padding: 3rem;
+            margin-top: 3rem;
+        }
+
+        .solution-box h3 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #0066FF;
+        }
+
+        /* Benefits Section */
+        .benefits-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-item {
+            display: flex;
+            gap: 1rem;
+            background: rgba(255,255,255,0.03);
+            padding: 1.5rem;
+            border-radius: 15px;
+            border-left: 4px solid #0066FF;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            background: rgba(255,255,255,0.05);
+            transform: translateX(10px);
+        }
+
+        .benefit-icon {
+            font-size: 1.5rem;
+            color: #0066FF;
+            flex-shrink: 0;
+        }
+
+        .benefit-content h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .benefit-content p {
+            color: #aaa;
+            font-size: 0.95rem;
+        }
+
+        /* How It Works */
+        .steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .step {
+            text-align: center;
+            position: relative;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0066FF 0%, #0099FF 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: 900;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 10px 30px rgba(0,102,255,0.4);
+        }
+
+        .step h4 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step p {
+            color: #aaa;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .testimonial {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .testimonial-text {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+            color: #ddd;
+        }
+
+        .testimonial-author {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .author-avatar {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #0066FF 0%, #0099FF 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 1.2rem;
+        }
+
+        .author-info h5 {
+            font-size: 1rem;
+            margin-bottom: 0.2rem;
+        }
+
+        .author-info p {
+            font-size: 0.85rem;
+            color: #888;
+        }
+
+        /* Guarantee Section */
+        .guarantee-box {
+            background: linear-gradient(135deg, rgba(255,215,0,0.1) 0%, rgba(255,215,0,0.05) 100%);
+            border: 2px solid #FFD700;
+            border-radius: 30px;
+            padding: 3rem;
+            text-align: center;
+            margin-top: 3rem;
+        }
+
+        .guarantee-box h3 {
+            font-size: 2.5rem;
+            color: #FFD700;
+            margin-bottom: 1.5rem;
+        }
+
+        .guarantee-box p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .guarantee-features {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .guarantee-feature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.1rem;
+            color: #FFD700;
+        }
+
+        /* Final CTA Section */
+        .final-cta {
+            background: linear-gradient(135deg, #0066FF 0%, #0099FF 100%);
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            margin-bottom: 2rem;
+        }
+
+        .final-cta p {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 3rem;
+        }
+
+        .cta-secondary {
+            display: inline-block;
+            padding: 1.5rem 3rem;
+            background: #000;
+            color: #fff;
+            text-decoration: none;
+            font-size: 1.3rem;
+            font-weight: 700;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            border: 2px solid #fff;
+        }
+
+        .cta-secondary:hover {
+            background: #fff;
+            color: #0066FF;
+            transform: translateY(-5px);
+        }
+
+        /* FAQ Section */
+        .faq {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: rgba(255,255,255,0.03);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .faq-item h4 {
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+            color: #0066FF;
+        }
+
+        .faq-item p {
+            color: #aaa;
+        }
+
+        /* Footer */
+        footer {
+            background: #000;
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255,255,255,0.1);
+        }
+
+        footer p {
+            color: #888;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero {
+                padding: 1rem;
+            }
+
+            .section {
+                padding: 4rem 1rem;
+            }
+
+            .benefits-list,
+            .testimonials {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">⚡ BETA ACCESS - FIRST 1,000 ONLY</div>
+            <h1>The Thinking System That Built an $800 Billion Empire</h1>
+            <p class="hero-subtitle">
+                Learn the exact frameworks Elon Musk uses to solve impossible problems, 
+                build revolutionary companies, and think 10x faster than everyone else.
+            </p>
+            <a href="#pricing" class="cta-primary">GET INSTANT ACCESS</a>
+            <p class="price">
+                Beta Price: <strong>$97</strong> <span style="text-decoration: line-through;">$997</span>
+            </p>
+            <p class="urgency">🔥 847 spots remaining • Offer expires in 48 hours</p>
+        </div>
+    </section>
+
+    <!-- Problem Section -->
+    <section class="section section-dark">
+        <h2 class="section-title">You're Smart. But You're Thinking Wrong.</h2>
+        <p class="section-subtitle">
+            You went to a good school. You read the books. You follow the thought leaders. 
+            But you're still thinking like everyone else.
+        </p>
+
+        <div class="problem-grid">
+            <div class="problem-card">
+                <div class="problem-icon">🔄</div>
+                <h3>Stuck in Patterns</h3>
+                <p>You're using frameworks built for a world that no longer exists. Following "best practices" that lead to average results.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">🐌</div>
+                <h3>Thinking Too Slow</h3>
+                <p>While you're debating the "right way," others are executing. You're playing checkers in a 4D chess world.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">👁️</div>
+                <h3>Missing Opportunities</h3>
+                <p>You can't see solutions that don't fit existing frameworks. Innovation requires thinking from first principles.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solution Section -->
+    <section class="section">
+        <h2 class="section-title">Introducing: First Principles Vault</h2>
+        <p class="section-subtitle">
+            This is not a course. This is not a book. This is a complete operating system for your brain.
+        </p>
+
+        <div class="solution-box">
+            <h3>The System That Changed Everything</h3>
+            <p style="font-size: 1.2rem; margin-bottom: 1.5rem;">
+                Inside, you'll get the exact frameworks, mental models, and decision-making systems that Elon Musk uses to:
+            </p>
+            <ul style="font-size: 1.1rem; line-height: 2; list-style: none; padding-left: 0;">
+                <li>✓ Solve impossible problems</li>
+                <li>✓ Build revolutionary companies</li>
+                <li>✓ Make decisions 10x faster than everyone else</li>
+                <li>✓ See opportunities others miss</li>
+                <li>✓ Execute while others plan</li>
+            </ul>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="section section-dark">
+        <h2 class="section-title">What You Get Inside</h2>
+        
+        <div class="benefits-list">
+            <div class="benefit-item">
+                <div class="benefit-icon">🧠</div>
+                <div class="benefit-content">
+                    <h4>Complete First Principles Framework</h4>
+                    <p>The exact 5-step system Elon uses to break down any problem to its fundamental truths.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">📊</div>
+                <div class="benefit-content">
+                    <h4>50+ Real Case Studies</h4>
+                    <p>See exactly how Elon applied first principles to Tesla, SpaceX, Neuralink, and Twitter.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">⚡</div>
+                <div class="benefit-content">
+                    <h4>Decision-Making Under Uncertainty</h4>
+                    <p>How to make billion-dollar decisions with incomplete information.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">🎯</div>
+                <div class="benefit-content">
+                    <h4>Mental Models Database</h4>
+                    <p>100+ thinking tools used by Elon and other world-class thinkers.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">⏰</div>
+                <div class="benefit-content">
+                    <h4>Time-Blocking System</h4>
+                    <p>How Elon manages 5 companies, 7 kids, and still has time to tweet.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">📚</div>
+                <div class="benefit-content">
+                    <h4>Reading List + Key Insights</h4>
+                    <p>Every book Elon has mentioned, plus key takeaways so you don't have to read 1,000 pages.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">📝</div>
+                <div class="benefit-content">
+                    <h4>Problem-Solving Templates</h4>
+                    <p>Plug-and-play templates for Notion, Obsidian, or paper. Apply first principles TODAY.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">👥</div>
+                <div class="benefit-content">
+                    <h4>Private Community</h4>
+                    <p>Join 1,000+ builders who think like you. Share ideas, get feedback, find collaborators.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">🏆</div>
+                <div class="benefit-content">
+                    <h4>Weekly Challenges</h4>
+                    <p>Train your brain with real problems. Get feedback. Level up every week.</p>
+                </div>
+            </div>
+
+            <div class="benefit-item">
+                <div class="benefit-icon">♾️</div>
+                <div class="benefit-content">
+                    <h4>Lifetime Updates</h4>
+                    <p>As Elon makes new moves, we analyze them and add them to the Vault. Forever.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How It Works -->
+    <section class="section">
+        <h2 class="section-title">How It Works</h2>
+        
+        <div class="steps">
+            <div class="step">
+                <div class="step-number">1</div>
+                <h4>Learn the System</h4>
+                <p>Understand how first principles thinking actually works. Practical, actionable steps.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">2</div>
+                <h4>See It in Action</h4>
+                <p>Study 50+ real case studies. Learn from Elon's wins AND failures.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">3</div>
+                <h4>Apply It Yourself</h4>
+                <p>Use templates on your own problems. Business, career, life. Start TODAY.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">4</div>
+                <h4>Train Your Brain</h4>
+                <p>Complete weekly challenges. Get feedback. Level up your thinking.</p>
+            </div>
+
+            <div class="step">
+                <div class="step-number">5</div>
+                <h4>Join the Builders</h4>
+                <p>Connect with other first-principles thinkers. Build the future together.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="section section-dark">
+        <h2 class="section-title">What Builders Are Saying</h2>
+        
+        <div class="testimonials">
+            <div class="testimonial">
+                <p class="testimonial-text">
+                    "This changed how I make every decision. I've read every book on Elon. 
+                    This is the first thing that actually gave me a SYSTEM I could use. Game-changer."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">AM</div>
+                    <div class="author-info">
+                        <h5>Alex M.</h5>
+                        <p>Founder, $2M ARR SaaS</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-text">
+                    "I solved a 6-month problem in 2 hours. We were stuck on a product decision for months. 
+                    I used the first principles framework and had clarity in 2 hours. Worth 100x the price."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">SK</div>
+                    <div class="author-info">
+                        <h5>Sarah K.</h5>
+                        <p>VP Product, Series B Startup</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="testimonial">
+                <p class="testimonial-text">
+                    "Finally, something that's not just motivation. I'm so tired of 'mindset' content. 
+                    This is actual frameworks, actual systems, actual tools. This is what I needed."
+                </p>
+                <div class="testimonial-author">
+                    <div class="author-avatar">JT</div>
+                    <div class="author-info">
+                        <h5>James T.</h5>
+                        <p>Senior Engineer, FAANG</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Guarantee -->
+    <section class="section">
+        <div class="guarantee-box">
+            <h3>30-Day "Think Different or Get Paid" Guarantee</h3>
+            <p>
+                Use the First Principles Vault for 30 days. Apply the frameworks to your problems. 
+                If you don't make at least ONE decision that changes your trajectory, email us.
+            </p>
+            <p style="font-size: 1.5rem; font-weight: 700; color: #FFD700; margin-top: 1.5rem;">
+                We'll refund your money + send you an extra $50 for wasting your time.
+            </p>
+            <div class="guarantee-features">
+                <div class="guarantee-feature">✅ 30-day money-back guarantee</div>
+                <div class="guarantee-feature">✅ PLUS $50 if not satisfied</div>
+                <div class="guarantee-feature">✅ Keep Starter Kit even if you refund</div>
+                <div class="guarantee-feature">✅ Zero risk. All upside.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section section-dark">
+        <h2 class="section-title">Frequently Asked Questions</h2>
+        
+        <div class="faq">
+            <div class="faq-item">
+                <h4>Is this just another "mindset" course?</h4>
+                <p>No. This is a complete system with frameworks, templates, and case studies. Not motivation. Engineering.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>How is this different from reading Elon's biography?</h4>
+                <p>Biographies tell stories. We give you the system. Actionable frameworks you can use TODAY on your problems.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>Do I need to be a founder to benefit?</h4>
+                <p>No. This works for anyone who makes decisions: engineers, managers, executives, entrepreneurs, students.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>How long does it take to see results?</h4>
+                <p>Most people have their first "aha moment" within 24 hours. Life-changing decisions within 30 days.</p>
+            </div>
+
+            <div class="faq-item">
+                <h4>What if I'm not satisfied?</h4>
+                <p>30-day guarantee. Full refund + $50. No questions asked. You even keep the Starter Kit.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="pricing">
+        <h2>Stop Thinking Like an Employee.<br>Start Thinking Like a Founder of an $800B Empire.</h2>
+        <p>
+            The world doesn't need more people who think like everyone else. 
+            It needs first-principles thinkers. It needs you.
+        </p>
+        <a href="https://buy.stripe.com/eVq3cvfkFfNf6211pa1Jm01" class="cta-secondary">GET INSTANT ACCESS - $97</a>
+        <p style="margin-top: 2rem; font-size: 1rem;">
+            ⏰ First 1,000 buyers get beta pricing: $97 (then $997)<br>
+            🔥 847 spots remaining
+        </p>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2025 First Principles Vault. All rights reserved.</p>
+        <p style="margin-top: 1rem; font-size: 0.9rem;">
+            This product is not affiliated with, endorsed by, or sponsored by Elon Musk or any of his companies.
+        </p>
+    </footer>
+</body>
+</html>
